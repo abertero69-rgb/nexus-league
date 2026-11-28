@@ -230,3 +230,26 @@ nav {
   }
 
 }
+/* Centrar partidas en smartphones */
+@media (max-width: 600px) {
+
+  .match {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 12px !important;
+  }
+
+  .match > * {
+    max-width: 100%;
+    text-align: center !important;
+  }
+
+  .match button {
+    display: block;
+    margin: 10px auto 0 !important;
+  }
+
+}
