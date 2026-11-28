@@ -483,3 +483,23 @@ sessionStorage.setItem('moto_game_config', JSON.stringify({
 }
 
 initializeMotoEasterEgg();
+// Acceso a Moto Excitada desde el logo
+document.addEventListener('click', async (e) => {
+  if (!e.target.closest('.logo-central')) return;
+
+  const { data: { session } } = await db.auth.getSession();
+
+  if (!session) {
+    alert('Debes iniciar sesión para jugar.');
+    return;
+  }
+
+  sessionStorage.setItem('moto_game_access', '1');
+
+  sessionStorage.setItem('moto_game_config', JSON.stringify({
+    url: import.meta.env.VITE_SUPABASE_URL,
+    key: import.meta.env.VITE_SUPABASE_ANON_KEY
+  }));
+
+  window.location.href = '/moto-exitada.html';
+});
