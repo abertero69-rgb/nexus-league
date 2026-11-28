@@ -135,3 +135,85 @@ nav {
   align-items: center;
   flex-wrap: wrap;
 }
+/* Adaptacion para smartphones */
+@media (max-width: 600px) {
+
+  .hero {
+    padding: 20px 12px !important;
+    margin-bottom: 15px !important;
+  }
+
+  .hero h1 {
+    font-size: 28px !important;
+  }
+
+  nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px !important;
+    width: 100%;
+    margin: 15px auto !important;
+  }
+
+  nav > * {
+    width: 100% !important;
+    min-height: 44px;
+    margin: 0 !important;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 14px !important;
+  }
+
+  nav > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+}
+/* Corregir encabezado en smartphones */
+@media (max-width: 600px) {
+
+  .top {
+    min-height: 85px !important;
+    padding-left: 80px !important;
+    box-sizing: border-box;
+  }
+
+  .logo-central {
+    position: absolute !important;
+    left: 8px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  header .small {
+    font-size: 14px !important;
+    margin-right: 6px !important;
+  }
+
+}
+/* Easter eggs ordenados en smartphones */
+@media (max-width: 600px) {
+
+  .salty-easter-egg,
+  #moto-easter-egg {
+    width: min(110px, 28vw) !important;
+    bottom: 8px !important;
+    padding: 0 !important;
+  }
+
+  .salty-easter-egg img,
+  #moto-easter-egg img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  #moto-easter-egg {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+
+}
