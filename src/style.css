@@ -217,3 +217,16 @@ nav {
   }
 
 }
+/* Logo mas grande en PC */
+@media (min-width: 601px) {
+
+  .top {
+    min-height: 150px !important;
+  }
+
+  .logo-central {
+    width: 150px !important;
+    height: 150px !important;
+  }
+
+}
