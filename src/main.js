@@ -118,7 +118,7 @@ function loadTurnstile() {
 
 function render() {
   if (!db) {
-    app.innerHTML = '<main class="shell"><h1>SALTY LEAGUE</h1><section class="panel"><h2>Configuración pendiente</h2><p>Revisá VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en Vercel.</p></section></main>';
+    app.innerHTML = '<main class="shell"><h1 id="salty-song" style="cursor:pointer;" role="button" tabindex="0" title="Escuchar la canción de la liga">SALTY LEAGUE</h1><section class="panel"><h2>Configuración pendiente</h2><p>Revisá VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en Vercel.</p></section></main>';
     return;
   }
   const authenticated = !!user, registered = !!profile();
@@ -502,4 +502,30 @@ document.addEventListener('click', async (e) => {
   }));
 
   window.location.href = '/moto-exitada.html';
+});
+// Canción oficial de SALTY LEAGUE
+const saltySong = new Audio('/images/salty-league.mp3');
+saltySong.preload = 'none';
+saltySong.volume = 0.8;
+
+function toggleSaltySong() {
+  if (saltySong.paused) {
+    saltySong.play().catch(console.error);
+  } else {
+    saltySong.pause();
+  }
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#salty-song')) {
+    toggleSaltySong();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.id === 'salty-song' &&
+      (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    toggleSaltySong();
+  }
 });
