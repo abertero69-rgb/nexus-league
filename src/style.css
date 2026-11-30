@@ -269,3 +269,17 @@ nav {
 }
 
 }
+/* Iluminación del título interactivo */
+#salty-song {
+  cursor: pointer !important;
+  transition: all 0.25s ease;
+}
+
+#salty-song:hover {
+  color: #c4a5ff !important;
+  text-shadow:
+    0 0 10px #a855f7,
+    0 0 20px #a855f7,
+    0 0 35px #7c3aed !important;
+  transform: scale(1.03);
+}
