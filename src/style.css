@@ -251,5 +251,21 @@ nav {
     display: block;
     margin: 10px auto 0 !important;
   }
+  /* Activar título interactivo SALTY LEAGUE */
+#salty-song {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  transition: text-shadow 0.2s ease;
+}
+
+#salty-song:hover {
+  text-shadow: 0 0 15px #a78bfa;
+}
+
+#salty-song:active {
+  opacity: 0.8;
+}
 
 }
