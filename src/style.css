@@ -283,3 +283,53 @@ nav {
     0 0 35px #7c3aed !important;
   transform: scale(1.03);
 }
+/* Opening oficial de la liga */
+
+#season-opening {
+  cursor: pointer !important;
+  transition: all 0.25s ease;
+}
+
+#season-opening:hover {
+  color: #ffd700 !important;
+  text-shadow: 0 0 15px #ffaa00 !important;
+}
+
+#opening-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.opening-container {
+  position: relative;
+  width: min(1100px, 95vw, 150vh);
+}
+
+.opening-container iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border: 2px solid #8b5cf6;
+  border-radius: 12px;
+  box-shadow: 0 0 35px #7c3aed66;
+}
+
+#close-opening {
+  position: absolute;
+  top: -45px;
+  right: 0;
+  background: #22263a;
+  color: white;
+  border: 1px solid #8b5cf6;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 18px;
+}
