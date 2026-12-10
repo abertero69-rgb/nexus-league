@@ -124,7 +124,7 @@ function render() {
   const authenticated = !!user, registered = !!profile();
   if (authMode === 'signup' && (!registrationsOpen || !settingsLoaded)) authMode = 'signin';
   app.innerHTML = `<header><div class="shell top"><div class="brand">    </div><img src="/images/logo-transparente.png" alt="SALTY LEAGUE" class="logo-central"><div>${authenticated ? `<span class="small">${esc(displayName())}</span> <button data-act="logout" class="secondary">Salir</button>` : `<button data-act="loginTab">Ingresar / Registrarse</button>`}</div></div></header>
-  <main class="shell"><section class="hero"><span class="tag" id="season-opening" role="button" tabindex="0" style="cursor:pointer;" title="Ver opening oficial de la liga">SEASON 1 OPENING</span><h1 id="salty-song" style="cursor:pointer;" role="button" tabindex="0" title="Escuchar la canción de la liga">SALTY LEAGUE</h1><p>Liga del Salty Chat por los puntos, como se juega en la villa. El primero en llegar a 5 gana. Si no llegas a 5 pierde la familia.</p><div class="stats"><div><b>${profiles.length}</b><small>Jugadores</small></div><div><b>${matches.length}</b><small>Enfrentamientos</small></div><div><b>${matches.filter(x=>x.status==='confirmed').length}</b><small>Confirmados</small></div></div></section>
+  <main class="shell"><section class="hero"><span class="tag" id="season-opening" role="button" tabindex="0" style="cursor:pointer;" title="Ver opening oficial de la liga">SEASON 1 OPENING</span><h1 id="salty-song" style="cursor:pointer;" role="button" tabindex="0" title="Escuchar la canción de la liga">SALTY LEAGUE</h1><p id="salty-ending" role="button" tabindex="0" title="Escuchar la canción de cierre">Liga del Salty Chat por los puntos, como se juega en la villa. El primero en llegar a 5 gana. Si no llegas a 5 pierde la familia.</p><div class="stats"><div><b>${profiles.length}</b><small>Jugadores</small></div><div><b>${matches.length}</b><small>Enfrentamientos</small></div><div><b>${matches.filter(x=>x.status==='confirmed').length}</b><small>Confirmados</small></div></div></section>
   ${notice ? `<div class="notice">${esc(notice)} <button data-act="clear" class="secondary">×</button></div>` : ''}
   <nav>${ [['tabla','Clasificación'],['partidas','Partidas'],['jugadores','Jugadores'],['reglamento','Reglamento'],['cuenta','Mi cuenta']].map(([id,label])=>`<button class="${tab===id?'active':'secondary'}" data-tab="${id}">${label}</button>`).join('')}</nav>
   ${tab==='tabla' ? `<section class="panel"><h2>Tabla de posiciones</h2><div class="overflow"><table><thead><tr><th>#</th><th>Jugador</th><th>Sets Jugados</th><th>Peleas Ganadas</th><th>Peleas Perdidas</th><th>Puntos</th></tr></thead><tbody>${standings().map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name.charAt(0).toUpperCase() + r.name.slice(1))}</td><td>${r.pj}</td><td>${r.gf}</td><td>${r.gc}</td><td><strong>${r.pts}</strong></td></tr>`).join('')||'<tr><td colspan="6">Todavía no hay participantes.</td></tr>'}</tbody></table></div></section>` : ''}
@@ -584,5 +584,43 @@ document.addEventListener('keydown', (e) => {
       (e.key === 'Enter' || e.key === ' ')) {
     e.preventDefault();
     openSeasonOpening();
+  }
+});
+// Canción de cierre de SALTY LEAGUE
+const saltyEnding = new Audio('/images/salty-ending.mp3');
+saltyEnding.preload = 'none';
+saltyEnding.volume = 0.8;
+
+function toggleSaltyEnding() {
+  if (saltyEnding.paused) {
+    if (typeof saltySong !== 'undefined') {
+      saltySong.pause();
+    }
+    saltyEnding.play().catch(console.error);
+  } else {
+    saltyEnding.pause();
+  }
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#salty-ending')) {
+    toggleSaltyEnding();
+  }
+
+  if (e.target.closest('#salty-song, #season-opening')) {
+    saltyEnding.pause();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    if (e.target.id === 'salty-ending') {
+      e.preventDefault();
+      toggleSaltyEnding();
+    }
+
+    if (['salty-song', 'season-opening'].includes(e.target.id)) {
+      saltyEnding.pause();
+    }
   }
 });
