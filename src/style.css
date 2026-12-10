@@ -333,3 +333,17 @@ nav {
   cursor: pointer;
   font-size: 18px;
 }
+/* Canción de cierre interactiva */
+#salty-ending {
+  position: relative;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  transition: all 0.25s ease;
+}
+
+#salty-ending:hover {
+  color: #c4a5ff !important;
+  text-shadow:
+    0 0 10px #a855f7,
+    0 0 20px #7c3aed !important;
+}
