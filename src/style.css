@@ -360,3 +360,11 @@ nav {
   color: #ffd700 !important;
   text-shadow: 0 0 15px #ffaa00 !important;
 }
+/* Igualar tamaño del Opening y Ending */
+#season-opening,
+#season-ending {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px !important;
+  line-height: 1.4 !important;
+}
