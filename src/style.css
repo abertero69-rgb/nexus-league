@@ -347,3 +347,16 @@ nav {
     0 0 10px #a855f7,
     0 0 20px #7c3aed !important;
 }
+/* Ending oficial de la liga */
+#season-ending {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease;
+}
+
+#season-ending:hover {
+  color: #ffd700 !important;
+  text-shadow: 0 0 15px #ffaa00 !important;
+}
