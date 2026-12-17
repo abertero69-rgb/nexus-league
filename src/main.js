@@ -115,7 +115,26 @@ function loadTurnstile() {
   script.onerror = () => { const el = document.querySelector('#turnstile-container'); if (el) el.textContent = 'No se pudo cargar la verificación de seguridad.'; };
   document.head.appendChild(script);
 }
+let daysWithoutResults = null;
 
+async function updateDaysWithoutResults() {
+  if (!db) return;
+
+  const { data, error } = await db.rpc('days_without_results');
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  daysWithoutResults = data;
+
+  const counter = document.getElementById('zorrito-days');
+
+  if (counter) {
+    counter.textContent = daysWithoutResults;
+  }
+}
 function render() {
   if (!db) {
     app.innerHTML = '<main class="shell"><h1>SALTY LEAGUE</h1><section class="panel"><h2>Configuración pendiente</h2><p>Revisá VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en Vercel.</p></section></main>';
