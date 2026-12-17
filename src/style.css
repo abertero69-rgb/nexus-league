@@ -368,3 +368,39 @@ nav {
   letter-spacing: 2px !important;
   line-height: 1.4 !important;
 }
+/* Contador de días sin resultados */
+.zorrito-counter {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  margin: 25px auto;
+}
+
+.zorrito-counter img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+#zorrito-days {
+  position: absolute;
+  top: 30%;
+  left: 18%;
+  transform: translate(-50%, -50%);
+  font-family: Arial, sans-serif;
+  font-size: clamp(28px, 8vw, 65px);
+  font-weight: 900;
+  color: #000000;
+  text-shadow: none;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Adaptación para smartphones */
+@media (max-width: 600px) {
+  .zorrito-counter {
+    max-width: 95%;
+    margin: 20px auto;
+  }
+}
