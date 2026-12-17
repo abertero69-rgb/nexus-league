@@ -385,9 +385,9 @@ nav {
 
 #zorrito-days {
   position: absolute;
-  top: 30%;
-  left: 18%;
-  transform: translate(-50%, -50%);
+  top: 31.5%;
+  left: 20.3%;
+  transform: translate(-50%, -50%) rotate(-3deg);
   font-family: Arial, sans-serif;
   font-size: clamp(28px, 8vw, 65px);
   font-weight: 900;
