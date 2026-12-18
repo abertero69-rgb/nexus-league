@@ -481,3 +481,16 @@ nav {
     max-width: 320px;
   }
 }
+/* IGUALAR TAMAÑO DE LOS MINIJUEGOS */
+
+.arcade-btn {
+  width: 320px;
+  height: 68px;
+  min-height: 68px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.3;
+}
