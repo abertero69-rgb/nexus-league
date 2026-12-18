@@ -414,3 +414,12 @@ nav {
     top: calc(50% + 15px) !important;
   }
 }
+/* Opening y Ending centrados */
+#season-opening,
+#season-ending {
+  display: block !important;
+  width: fit-content;
+  margin: 15px auto !important;
+  text-align: center;
+  font-size: 18px !important;
+}
