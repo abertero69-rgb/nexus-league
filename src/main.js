@@ -704,3 +704,16 @@ async function abrirGerkor() {
 }
 
 window.abrirGerkor = abrirGerkor;
+// ACCESO PERMANENTE A LOS MINIJUEGOS
+
+document.addEventListener('click', (event) => {
+
+  if (event.target.closest('#abrirGerkor')) {
+    window.abrirGerkor();
+  }
+
+  if (event.target.closest('#abrirMoto')) {
+    document.querySelector('.logo-central')?.click();
+  }
+
+});
