@@ -667,3 +667,24 @@ updateDaysWithoutResults();
 setInterval(updateDaysWithoutResults, 30000);
 
 window.addEventListener('focus', updateDaysWithoutResults);
+// GERKOR WALLBREAKER
+async function abrirGerkor() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error || !data.session) {
+    alert('Debés iniciar sesión para jugar.');
+    return;
+  }
+
+  sessionStorage.setItem(
+    'gerkor_game_config',
+    JSON.stringify({
+      url: import.meta.env.VITE_SUPABASE_URL,
+      key: import.meta.env.VITE_SUPABASE_ANON_KEY
+    })
+  );
+
+  window.location.href = '/gerkor-v14.html';
+}
+
+window.abrirGerkor = abrirGerkor;
