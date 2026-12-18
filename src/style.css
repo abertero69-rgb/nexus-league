@@ -404,3 +404,13 @@ nav {
     margin: 20px auto;
   }
 }
+/* Separación superior del logo en PC */
+@media (min-width: 601px) {
+  .top {
+    min-height: 180px !important;
+  }
+
+  .logo-central {
+    top: calc(50% + 15px) !important;
+  }
+}
