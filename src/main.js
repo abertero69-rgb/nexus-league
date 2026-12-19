@@ -712,8 +712,24 @@ document.addEventListener('click', (event) => {
     window.abrirGerkor();
   }
 
-  if (event.target.closest('#abrirMoto')) {
-    document.querySelector('.logo-central')?.click();
-  }
 
+
+});
+// ENDING JAPONÉS AL HACER CLIC EN EL LOGO
+
+const japaneseEnding = new Audio('/images/ending-japones.mp3');
+
+japaneseEnding.loop = false;
+japaneseEnding.volume = 1;
+
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.logo-central')) return;
+
+  if (japaneseEnding.paused) {
+    japaneseEnding.currentTime = 0;
+    japaneseEnding.play().catch(console.error);
+  } else {
+    japaneseEnding.pause();
+    japaneseEnding.currentTime = 0;
+  }
 });
