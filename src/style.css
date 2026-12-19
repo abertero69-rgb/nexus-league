@@ -498,36 +498,15 @@ nav {
 
 .logo-central {
   cursor: pointer;
-  transition: scale 0.25s ease;
-  animation: saltyLogoGlow 3s ease-in-out infinite;
-}
-
-@keyframes saltyLogoGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 5px #0088ff)
-            drop-shadow(0 0 5px #ff2020);
-  }
-
-  50% {
-    filter: drop-shadow(0 0 14px #0088ff)
-            drop-shadow(0 0 14px #ff2020);
-  }
+  transition: scale 0.25s ease, filter 0.3s ease;
 }
 
 .logo-central:hover {
-  animation: none;
   scale: 1.08;
-  filter: drop-shadow(0 0 20px #0088ff)
-          drop-shadow(0 0 20px #ff2020);
+  filter: drop-shadow(0 0 15px #0088ff)
+          drop-shadow(0 0 15px #ff2020);
 }
 
 .logo-central:active {
   scale: 0.96;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-central {
-    animation: none;
-    transition: none;
-  }
 }
