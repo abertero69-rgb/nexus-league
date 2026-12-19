@@ -517,13 +517,9 @@ nav {
   width: fit-content;
   margin: 18px auto 0;
   cursor: pointer;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 2px;
   color: #d9c4ff;
   transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-#season-ending-japan:hover {
-  color: #ffdd00;
-  text-shadow: 0 0 12px #ffcc00;
 }
