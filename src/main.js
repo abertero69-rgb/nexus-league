@@ -522,9 +522,9 @@ sessionStorage.setItem('moto_game_config', JSON.stringify({
 }
 
 initializeMotoEasterEgg();
-// Acceso a Moto Excitada desde el logo
+// Acceso a Moto Excitada desde su botón permanente
 document.addEventListener('click', async (e) => {
-  if (!e.target.closest('.logo-central')) return;
+  if (!e.target.closest('#abrirMoto')) return;
 
   const { data: { session } } = await db.auth.getSession();
 
